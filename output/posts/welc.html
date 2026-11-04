@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="Christalee Bieber" />
+    <title>Christalee Bieber - Teal Labs, Inc. - WeLC</title>
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+    <!-- Font Awesome icons (free version)-->
+    <script src="https://use.fontawesome.com/releases/v5.15.1/js/all.js"
+      crossorigin="anonymous"></script>
+    <!-- Core theme CSS (includes Bootstrap)-->
+    <link href="/theme/css/hexagons.css" rel="stylesheet" />
+    <link href="/theme/css/friendly.css" rel="stylesheet" />
+    <link href="/theme/css/styles.css" rel="stylesheet" />
+
+
+
+
+<meta name="tags" content="portfolio" />
+<meta name="tags" content="programming" />
+<meta name="tags" content="python" />
+<meta name="tags" content="javascript" />
+
+  </head>
+
+  <body id="page-top">
+    <!-- Navigation-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
+      <a class="navbar-brand js-scroll-trigger hex-link" href="#page-top">
+        <span class="d-block d-lg-none">Christalee Bieber - Teal Labs, Inc.</span>
+        <span class="d-none d-lg-block">
+          <div class="hex-profile">
+            <img class="img-fluid mx-auto" src="/images/profile.jpg"
+              alt="" />
+          </div>
+        </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse"
+        data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+        aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link js-scroll-trigger" href="/index.html#about">About</a></li>
+          <li class="nav-item"><a class="nav-link js-scroll-trigger" href="/index.html#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link js-scroll-trigger" href="/blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link js-scroll-trigger" href="/pages/resume.html">Resume</a></li>
+          <li class="nav-item">
+            <div class="social-icons">
+              <a class="social-icon" href="https://github.com/christalee"><i
+                  class="fab fa-github"></i></a>
+              <a class="social-icon" href="https://www.linkedin.com/in/christalee-bieber/"><i
+                  class="fab fa-linkedin-in"></i></a>
+              <a class="social-icon" href="mailto:christalee@teallabs.org"><i
+                  class="fas fa-at"></i></a>
+              <a class="social-icon" href="https://christalee.teallabs.org/feeds/rss.xml"><i
+                  class="fas fa-rss"></i></a>
+            </div>
+            <div class="rc-scout" style="height: 1.5rem; margin: 1rem auto;"></div>
+          </li>
+        </ul>
+        
+      </div>
+    </nav>
+    <!-- Page Content-->
+    <div class="container-fluid p-0">
+<section id="content" class="resume-section">
+  <div class="resume-section-content">
+    <header>
+      <h2 class="entry-title">
+        <a href="/posts/welc.html" rel="bookmark" title="Permalink to WeLC">WeLC</a></h2>
+      
+    </header>
+    <footer class="post-info">
+      <time class="published" datetime="2026-06-04T00:00:00-04:00">
+        04 June 2026
+      </time>
+      <address class="vcard author">
+        By         <a class="url fn" href="/author/christalee-bieber.html">Christalee Bieber</a>
+      </address>
+      <!--       <div class="category">
+        Category: <a href="/category/posts.html">posts</a>
+      </div>
+ -->
+      <div class="tags">
+        Tags:
+        <a href="/tag/portfolio.html">portfolio</a>,        <a href="/tag/programming.html">programming</a>,        <a href="/tag/python.html">python</a>,        <a href="/tag/javascript.html">javascript</a>      </div>
+    </footer><!-- /.post-info -->
+    <div class="entry-content">
+      <figure class="figure-img">
+        <img src="/images/welc_library.png" />
+        <figcaption class="small">The Media Library interface</figcaption>
+      </figure>
+      <p>During the summer of 2026, I wrote a <a href="https://github.com/christalee/welc">simple music player</a> to allow us to play music from our home server anywhere. On our home network this is trivial; the home server has a Samba share that lets us mount it and play files directly. But on other networks, it's more restricted. My app WeLC (a reference to <a href="https://www.videolan.org/">VLC</a>, the well-known media player) exposes music via a web interface, providing both a playlist that can be sorted and shuffled and a media library that displays a directory of music as a tree, allowing tracks or whole albums / folders to be enqueued. (This presupposes your music is sorted, which ours partly is, into directories by artist and album, with the filename containing the track number. We use <a href="https://picard.musicbrainz.org/">MusicBrainz Picard</a> to identify, sort, and rename our files.)</p>
+<p>The app architecture is straightforward: a <a href="https://flask.palletsprojects.com/en/stable/">Flask</a> backend provides an API for the media library, retrieving matching records from the database (Postgresql) and inserting / deleting records upon request. Queries are written using <a href="https://www.sqlalchemy.org/">SQLAlchemy</a>, a popular but complex ORM. The frontend is writted in typed React, using <a href="https://react-aria.adobe.com/">react-aria-components</a> for accessible, easy-to-style components in the tabs, media library search bar, and media library results display. RAC is more suited to an in-house design library than this sort of one-off usage, but I wanted the complexity of the table/tree display for the media library, and this was an option I was familiar with from a past job. Otherwise it is vanilla HTML and styles via CSS modules. <a href="https://vite.dev/">Vite</a> is used as a build tool, as it is apparently the modern successor to create-react-app.</p>
+<figure class="figure-img">
+<img src="/images/welc_playlist.png" />
+<figcaption class="small">The Playlist tab</figcaption>
+</figure>
+
+<p>Tests for this project have grown in stages. First came some basic e2e tests using <a href="https://www.cypress.io/#create">Cypress</a>, a browser automation tool. This required setting up a test database and .env file, and running the backend and frontend so that they pick up those environment variables. Currently there are tests for each tab in isolation and then one checking cross-tab interactions. When I got more serious about error handling in the API, that needed some tests as well. Most recently I migrated some tree-building code from Python to TypeScript to allow client-side filtering in the media library, which required also migrating the unit tests.</p>
+<p>A brief note on security: because this project works extensively with filepaths, including user-input paths, I tried to pay some attention to making sure malicious input is foiled. Specifically, I require the app to have a root music directory specified as an environment variable, throwing errors from the API if the user tries to input a path that resolves outside of that directory. The <a href="https://docs.python.org/3/library/pathlib.html">pathlib</a> module is very helpful here. I also followed advice for serving files securely, using Flask's <code>send_from_directory</code> function. Access to the web interface is gated via a Tailscale network, instead of having a traditional login system. </p>
+<figure class="figure-img">
+<img src="/images/welc_player.png" />
+<figcaption class="small">The audio player itself</figcaption>
+</figure>
+
+<p>Currently the app is running on our home server, using a setup detailed in <a href="/posts/deploying-welc.html">this blog post</a>. Next steps for this project include:</p>
+<ul>
+<li>adding a PWA manifest, so the page can be installed as a shortcut; </li>
+<li>potentially including routing so the user can jump straight to the media library tab (where they typically want to start);</li>
+<li>maybe adding a History tab to show what's been played and easily re-enqueue files;</li>
+<li>changing the file fetch mechanism to eliminate any delays between tracks (currently there is some latency as each track is fetched over the network), either to a streaming or a pre-fetch model. This might make it possible to crossfade tracks.</li>
+</ul>
+<p>My goal is not to re-write VLC, but practice designing an API for a well-defined problem, so I'm not anticipating going much further on this.</p>
+    </div><!-- /.entry-content -->
+  </div>
+</section>
+<div class="prev post-info">
+ </div> <div class="next post-info">
+</div>
+
+    </div>
+
+    <!-- Bootstrap core JS-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Third party plugin JS-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <!-- Core theme JS-->
+    <script src="/theme/js/scripts.js"></script>
+    <script async defer src="https://www.recurse-scout.com/loader.js?t=f48eec73f6cf0a45269638ef5f36903b"></script>
+  </body>
+
+</html>
