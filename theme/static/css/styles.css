@@ -11258,15 +11258,3 @@ section.page-caption .resume-section-content {
     padding-bottom: 2rem; /* absorb 3rem bottom margin on content items (mb-5) */
   }
 }
-
-#canvas {
-  margin: 1rem auto 0;
-  display: flex;
-  justify-content: center;
-}
-
-@media (min-width: 1120px) {
-  #canvas {
-    margin: 3rem 1.5rem 0;
-  }
-}

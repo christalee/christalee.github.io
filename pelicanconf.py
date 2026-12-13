@@ -7,10 +7,11 @@ SITEURL = ''
 THEME = "theme/"
 INDEX_SAVE_AS = "blog.html"
 
-PATH = 'pelican/content'
+PATH = 'content'
 ARTICLE_PATHS = ['posts']
 ARTICLE_URL = "posts/{slug}.html"
 ARTICLE_SAVE_AS = "posts/{slug}.html"
+PAGE_PATHS = ['pages', 'sketches']
 STATIC_PATHS = ['images', 'files']
 
 MENUITEMS = (

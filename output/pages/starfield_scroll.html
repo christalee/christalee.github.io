@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta name="description" content="" />
     <meta name="author" content="Christalee Bieber" />
-    <title> starfield_scroll </title>
+    <title>Christalee Bieber - Teal Labs, Inc. - starfield_scroll</title>
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
     <!-- Font Awesome icons (free version)-->
     <script src="https://use.fontawesome.com/releases/v5.15.1/js/all.js"
@@ -15,6 +15,10 @@
     <link href="/theme/css/hexagons.css" rel="stylesheet" />
     <link href="/theme/css/friendly.css" rel="stylesheet" />
     <link href="/theme/css/styles.css" rel="stylesheet" />
+
+
+<link href="/theme/css/sketch.css" rel="stylesheet" />
+<script src="/theme/js/p5.js"></script>
   </head>
 
   <body id="page-top">
@@ -58,20 +62,31 @@
     <!-- Page Content-->
     <div class="container-fluid p-0">
 
+  <div class="sketch">
     <div id="canvas"></div>
-    <section class="page-caption" id="content">
-      <div class="resume-section-content">
-        <h3>What this project is</h3>
-        <p>
-          Inspired by Al Sweigart's <a href="https://scrollart.org/">Scroll Art Museum</a>, a simple randomly generated starfield. Click to pause/restart the scroll. Made with
-          <a href="https://p5js.org/">p5.js</a>.
-        </p>
-        <h3><a href="https://github.com/christalee/christalee.github.io/blob/main/output/theme/js/starfield_scroll.js">Source Code</a></h3>
-      </div>
-    </section>
-    <script src="../theme/js/p5.js"></script>
-    <script src="../theme/js/starfield_scroll.js"></script>
-  
+    <div id="controls">
+      <div id="canvasWidthField"></div>
+      <div id="canvasHeightField"></div>
+      <div id="fontSizeSlider"></div>
+      <div id="buttons"></div>
+    </div>
+  </div>
+  <section class="page-caption" id="content">
+    <div class="resume-section-content">
+      <h3>What this project is</h3>
+      <p>
+        Inspired by Al Sweigart's
+        <a href="https://scrollart.org/">Scroll Art Museum</a>, a randomly
+        generated starfield with simple controls. Made with
+        <a href="https://p5js.org/">p5.js</a>.
+      </p>
+      <h3>
+        <a href="https://github.com/christalee/christalee.github.io/blob/main/output/theme/js/starfield_scroll.js">Source Code</a>
+      </h3>
+    </div>
+  </section>
+  <script src="../theme/js/starfield_scroll.js"></script>
+
     </div>
 
     <!-- Bootstrap core JS-->

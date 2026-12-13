@@ -1,18 +1,73 @@
 let stars = [];
 const delay = 1;
 let time = 1;
-const canvasWidth = 800;
-const canvasHeight = 600;
-const fontSize = 14;
+let canvasWidth = 800;
+let canvasHeight = 600;
+let fontSize = 14;
 let paused = false;
 
+let canvas;
+let pauseButton;
+let canvasHeightField;
+let canvasWidthField;
+let fontSizeSlider;
+let fontSizeLabel;
+
 function setup() {
-  const canvas = createCanvas(canvasWidth, canvasHeight);
+  canvas = createCanvas(canvasWidth, canvasHeight);
   canvas.parent("canvas");
+
+  const canvasWidthLabel = createSpan("Width: ");
+  canvasWidthLabel.parent("canvasWidthField");
+  canvasWidthLabel.class("label");
+  canvasWidthField = createInput(String(canvasWidth));
+  canvasWidthField.parent("canvasWidthField");
+
+  const canvasHeightLabel = createSpan("Height: ");
+  canvasHeightLabel.parent("canvasHeightField");
+  canvasHeightLabel.class("label");
+  canvasHeightField = createInput(String(canvasHeight));
+  canvasHeightField.parent("canvasHeightField");
+
+  fontSizeSlider = createSlider(8, 24, fontSize, 2);
+  fontSizeSlider.parent("fontSizeSlider");
+  fontSizeLabel = createP(`font size: ${fontSizeSlider.value()}`);
+  fontSizeLabel.parent("fontSizeSlider");
+  fontSizeSlider.input(() =>
+    fontSizeLabel.html(`font size: ${fontSizeSlider.value()}`),
+  );
+
+  const applyButton = createButton("apply");
+  applyButton.parent("buttons");
+  applyButton.mousePressed(apply);
+
+  pauseButton = createButton("pause");
+  pauseButton.parent("buttons");
+  pauseButton.mousePressed(pause);
+
+  const clearButton = createButton("clear");
+  clearButton.parent("buttons");
+  clearButton.mousePressed(() => (stars = []));
+
+  const saveButton = createButton("save");
+  saveButton.parent("buttons");
+  saveButton.mousePressed(() => save(canvas, "starfield_scroll.png"));
 }
 
-function mouseClicked() {
-    paused = !paused;
+function apply() {
+  canvasWidth = Number(canvasWidthField.value());
+  canvasHeight = Number(canvasHeightField.value());
+  fontSize = fontSizeSlider.value();
+  resizeCanvas(canvasWidth, canvasHeight);
+}
+
+function pause() {
+  paused = !paused;
+  if (paused) {
+    pauseButton.html("unpause");
+  } else {
+    pauseButton.html("pause");
+  }
 }
 
 function draw() {
@@ -41,7 +96,7 @@ function draw() {
       stars = stars.slice(1);
     }
     stars.push(line);
-    time = 0
+    time = 0;
   }
   for (let i = 0; i < stars.length; i++) {
     text(stars[i], 0, i * fontSize + 1);
