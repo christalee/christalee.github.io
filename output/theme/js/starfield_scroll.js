@@ -22,12 +22,14 @@ function setup() {
   canvasWidthLabel.class("label");
   canvasWidthField = createInput(String(canvasWidth));
   canvasWidthField.parent("canvasWidthField");
+  canvasWidthField.class("textInput");
 
   const canvasHeightLabel = createSpan("Height: ");
   canvasHeightLabel.parent("canvasHeightField");
   canvasHeightLabel.class("label");
   canvasHeightField = createInput(String(canvasHeight));
   canvasHeightField.parent("canvasHeightField");
+  canvasHeightField.class("textInput");
 
   fontSizeSlider = createSlider(8, 24, fontSize, 2);
   fontSizeSlider.parent("fontSizeSlider");
