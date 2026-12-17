@@ -22,7 +22,7 @@ A brief note on security: because this project works extensively with filepaths,
 <figcaption class="small">The audio player itself</figcaption>
 </figure>
 
-Currently the app is running on our home server, using a setup detailed in [this blog post](<{filename}./2026-10-13-deploying-welc.md>). Next steps for this project include:
+Currently the app is running on our home server, using a setup detailed in [this blog post]({filename}./2026-10-13-deploying-welc.md). Next steps for this project include:
 
 - adding a PWA manifest, so the page can be installed as a shortcut; 
 - potentially including routing so the user can jump straight to the media library tab (where they typically want to start);

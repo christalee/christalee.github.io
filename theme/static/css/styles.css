@@ -154,6 +154,10 @@ dl {
   margin: 8px;
 }
 
+.clear {
+  clear: both;
+}
+
 figure img {
   max-width: 100%;
   display: block;

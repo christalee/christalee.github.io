@@ -70,7 +70,7 @@ function setup() {
 
   const saveButton = createButton("save");
   saveButton.parent("buttons");
-  saveButton.mousePressed(() => save(canvas, "rotational_symmetry.png"));
+  saveButton.mousePressed(() => save(canvas, "snowflake.png"));
 }
 
 function apply() {
