@@ -7,14 +7,14 @@
     <meta name="description" content="" />
     <meta name="author" content="Christalee Bieber" />
     <title>Christalee Bieber - Teal Labs, Inc. - Cost of Drinking</title>
-    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="https://christalee.teallabs.org/images/favicon.ico" />
     <!-- Font Awesome icons (free version)-->
     <script src="https://use.fontawesome.com/releases/v5.15.1/js/all.js"
       crossorigin="anonymous"></script>
     <!-- Core theme CSS (includes Bootstrap)-->
-    <link href="/theme/css/hexagons.css" rel="stylesheet" />
-    <link href="/theme/css/friendly.css" rel="stylesheet" />
-    <link href="/theme/css/styles.css" rel="stylesheet" />
+    <link href="https://christalee.teallabs.org/theme/css/hexagons.css" rel="stylesheet" />
+    <link href="https://christalee.teallabs.org/theme/css/friendly.css" rel="stylesheet" />
+    <link href="https://christalee.teallabs.org/theme/css/styles.css" rel="stylesheet" />
 
 
 
@@ -35,7 +35,7 @@
         <span class="d-block d-lg-none">Christalee Bieber - Teal Labs, Inc.</span>
         <span class="d-none d-lg-block">
           <div class="hex-profile">
-            <img class="img-fluid mx-auto" src="/images/profile.jpg"
+            <img class="img-fluid mx-auto" src="https://christalee.teallabs.org/images/profile.jpg"
               alt="" />
           </div>
         </span>
@@ -72,7 +72,7 @@
   <div class="resume-section-content">
     <header>
       <h2 class="entry-title">
-        <a href="/posts/cost-of-drinking.html" rel="bookmark" title="Permalink to Cost of Drinking">Cost of Drinking</a></h2>
+        <a href="https://christalee.teallabs.org/posts/cost-of-drinking.html" rel="bookmark" title="Permalink to Cost of Drinking">Cost of Drinking</a></h2>
       
     </header>
     <footer class="post-info">
@@ -80,24 +80,24 @@
         17 February 2021
       </time>
       <address class="vcard author">
-        By         <a class="url fn" href="/author/christalee-bieber.html">Christalee Bieber</a>
+        By         <a class="url fn" href="https://christalee.teallabs.org/author/christalee-bieber.html">Christalee Bieber</a>
       </address>
       <!--       <div class="category">
-        Category: <a href="/category/posts.html">posts</a>
+        Category: <a href="https://christalee.teallabs.org/category/posts.html">posts</a>
       </div>
  -->
       <div class="tags">
         Tags:
-        <a href="/tag/portfolio.html">portfolio</a>,        <a href="/tag/programming.html">programming</a>,        <a href="/tag/hobbies.html">hobbies</a>,        <a href="/tag/python.html">python</a>,        <a href="/tag/javascript.html">javascript</a>,        <a href="/tag/rc.html">RC</a>      </div>
+        <a href="https://christalee.teallabs.org/tag/portfolio.html">portfolio</a>,        <a href="https://christalee.teallabs.org/tag/programming.html">programming</a>,        <a href="https://christalee.teallabs.org/tag/hobbies.html">hobbies</a>,        <a href="https://christalee.teallabs.org/tag/python.html">python</a>,        <a href="https://christalee.teallabs.org/tag/javascript.html">javascript</a>,        <a href="https://christalee.teallabs.org/tag/rc.html">RC</a>      </div>
     </footer><!-- /.post-info -->
     <div class="entry-content">
       <figure class="figure-img">
-        <img src="/images/cola-map.png" />
+        <img src="https://christalee.teallabs.org/images/cola-map.png" />
         <figcaption class="small"></figcaption>
       </figure>
       <p>When I started at the Recurse Center, I had several vague ideas of projects I wanted to work on. A throwaway comment on the price of beer in Budapest inspired me to see if beer could be used as a cost of living metric. The first maps I found polled a single city per country, typically the capital or largest city, which seemed unrepresentative: everyone knows the cost of living is high in New York, Tokyo, or London. So I wanted to gather data by city, average it across various sources, and map it. Since beer is not globally popular, though (in Saudi Arabia, it's illegal), I decided to expand my analysis to coffee, which is widely available even in non-coffee cultures, and bread, since everyone needs something to nibble on with their beer. (In my household, we make some of our beer and bake some of our bread; we do not roast our own coffee.)</p>
 <p>I collaborated with <a href="https://github.com/apettenati">apettenati</a> on the data scraping (<a href="https://www.crummy.com/software/BeautifulSoup/bs4/doc/">Beautiful Soup</a>) and cleaning (<a href="https://pandas.pydata.org/">pandas</a>) phase. We split up our data sources: DeutscheBank's <a href="https://www.dbresearch.com/PROD/RPS_EN-PROD/Mapping_the_world_prices_2019/RPS_EN_DOC_VIEW.calias?rwnode=PROD0000000000436748&amp;ProdCollection=PROD0000000000505140">survey of world prices</a>, <a href="https://www.expatistan.com/cost-of-living">Expatistan</a>, <a href="https://www.numbeo.com/cost-of-living/">Numbeo</a>, and <a href="http://www.pintprice.com/">PintPrice</a>. Initially I made a proof-of-concept map in <a href="https://python-visualization.github.io/folium/">folium</a>, but quickly realized I needed to switch to JavaScript, for a feature that restricted the number of markers based on the zoom level, to avoid overcrowding the map. So I tried <a href="https://leafletjs.com/">Leaflet.JS</a> and found it reasonably easy to work with. Folium had given me the idea for charts in popups, though, so I turned to <a href="https://www.chartjs.org/">Chart.JS</a> to create those. I'm still not entirely comfortable in JavaScript but this project was a major step forward in my understanding. The payoff of having a snazzy visualization was surprisingly motivational (in direct contrast to the data cleaning phase, which was tedious beyond belief but also essential.)</p>
-<p>Check out the code on <a href="https://github.com/christalee/cost-of-drinking">Github</a> and the map itself <a href="/pages/cost-of-drinking.html">here</a>.</p>
+<p>Check out the code on <a href="https://github.com/christalee/cost-of-drinking">Github</a> and the map itself <a href="https://christalee.teallabs.org/pages/cost-of-drinking.html">here</a>.</p>
     </div><!-- /.entry-content -->
   </div>
 </section>
@@ -113,7 +113,7 @@
     <!-- Third party plugin JS-->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
     <!-- Core theme JS-->
-    <script src="/theme/js/scripts.js"></script>
+    <script src="https://christalee.teallabs.org/theme/js/scripts.js"></script>
     <script async defer src="https://www.recurse-scout.com/loader.js?t=f48eec73f6cf0a45269638ef5f36903b"></script>
   </body>
 
