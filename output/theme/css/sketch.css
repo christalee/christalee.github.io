@@ -30,6 +30,12 @@
   }
 }
 
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 #buttons {
   display: flex;
   gap: 0.5rem;
@@ -72,4 +78,19 @@ label {
 
 #fontSizeSlider p {
   margin: 0 auto;
+}
+
+#chargeSignToggle {
+  display: flex;
+  gap: 4px;
+  font-family: Inconsolata, sans-serif
+}
+
+#chargeSignToggle input {
+  width: 2rem;
+}
+
+#chargeSignToggle .label {
+  font-size: 32px;
+  font-weight: bold;
 }

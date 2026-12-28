@@ -1,0 +1,61 @@
+<head>
+  <meta name="template" content="sketch" />
+  <title>noise_division</title>
+</head>
+
+<body>
+  <div class="sketch">
+    <div id="canvas"></div>
+    <div id="controls">
+      <div class="controlGroup">
+        <div id="canvasWidthField"></div>
+        <div id="canvasHeightField"></div>
+        <div id="marginField"></div>
+      </div>
+      <div class="controlGroup">
+        <div id="xClipBoundField"></div>
+        <div id="yStepField"></div>
+        <div id="yScaleField"></div>
+      </div>
+      <div class="controlGroup">
+        <div id="numColorsSlider"></div>
+        <div id="strokeWidthSlider"></div>
+      </div>
+      <div class="controlGroup">
+        <div id="randomSeedField"></div>
+        <div id="noiseScaleField"></div>
+      </div>
+      <div id="buttons"></div>
+    </div>
+  </div>
+  <section class="page-caption" id="content">
+    <div class="resume-section-content">
+      <h3>What this project is</h3>
+      <p>
+        Inspired by the cover art for Joy Division's album
+        <em>Unknown Pleasures</em>, I set out to generate some lines containing
+        not pulsar radio waves but Perlin noise, which is rather more random but
+        still relatively continuous compared to a true random distribution. You
+        can set the canvas width, height, and margins; the width of the
+        clipping, the separation between each line, and the peak height of the
+        noise; and discover different parts of the noise distribution with the
+        random seed and noise scale settings.
+      </p>
+
+      <p>
+        Made with <a href="https://p5js.org/">p5.js</a>. This sketch was written
+        originally in Python using
+        <a href="https://vsketch.readthedocs.io/en/latest/index.html">vsketch</a
+        >, a great plotter-oriented tool for generative art, with help from
+        <a href="https://joyofrandomness.com/">Rachel Ehrlich</a>.
+      </p>
+      <h3>
+        <a
+          href="https://github.com/christalee/christalee.github.io/blob/main/output/theme/js/noise_division.js"
+          >Source Code</a
+        >
+      </h3>
+    </div>
+  </section>
+  <script src="../theme/js/noise_division.js"></script>
+</body>
