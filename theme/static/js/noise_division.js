@@ -159,6 +159,7 @@ function draw() {
     const y = yRange[i];
     const strokeColor = colors[Math.floor(Math.random() * colors.length)];
     stroke(strokeColor);
+    // fill at 0.5 opacity for blending
     const fillColor = color(strokeColor);
     fillColor.setAlpha(128);
     fill(fillColor);
@@ -170,7 +171,7 @@ function draw() {
         vertex(x, y);
       } else {
         const xSine = map(x, xBoundR, xBoundL, 0, PI);
-        const p = noise(i * noiseScale, j * noiseScale);
+        const p = noise(x * noiseScale, y);
         vertex(x, y - p * sin(xSine) * yScale);
       }
     }
