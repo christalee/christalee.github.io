@@ -1,106 +1,113 @@
-let stars = [];
-const delay = 1;
-let time = 1;
-let canvasWidth = 800;
-let canvasHeight = 600;
-let fontSize = 14;
-let paused = false;
+import { renderButton, renderField, renderSlider } from "./p5_utils.js";
 
-let canvas;
-let pauseButton;
-let canvasHeightField;
-let canvasWidthField;
-let fontSizeSlider;
-let fontSizeLabel;
+const sketch = (p) => {
+  let stars = [];
+  const delay = 1;
+  let time = 1;
+  let canvasWidth = 800;
+  let canvasHeight = 600;
+  let fontSize = 14;
+  let paused = false;
 
-function setup() {
-  canvas = createCanvas(canvasWidth, canvasHeight);
-  canvas.parent("canvas");
+  let pauseButton;
+  let canvasHeightField;
+  let canvasWidthField;
+  let fontSizeSlider;
 
-  const canvasWidthLabel = createSpan("Width: ");
-  canvasWidthLabel.parent("canvasWidthField");
-  canvasWidthLabel.class("label");
-  canvasWidthField = createInput(String(canvasWidth));
-  canvasWidthField.parent("canvasWidthField");
-  canvasWidthField.class("textInput");
+  p.setup = () => {
+    const canvas = p.createCanvas(canvasWidth, canvasHeight);
 
-  const canvasHeightLabel = createSpan("Height: ");
-  canvasHeightLabel.parent("canvasHeightField");
-  canvasHeightLabel.class("label");
-  canvasHeightField = createInput(String(canvasHeight));
-  canvasHeightField.parent("canvasHeightField");
-  canvasHeightField.class("textInput");
+    canvasWidthField = renderField(p, {
+      initValue: canvasWidth,
+      parentId: "canvasWidthField",
+      fieldLabelText: "Width: ",
+    })
 
-  fontSizeSlider = createSlider(8, 24, fontSize, 2);
-  fontSizeSlider.parent("fontSizeSlider");
-  fontSizeLabel = createP(`font size: ${fontSizeSlider.value()}`);
-  fontSizeLabel.parent("fontSizeSlider");
-  fontSizeSlider.input(() =>
-    fontSizeLabel.html(`font size: ${fontSizeSlider.value()}`),
-  );
+    canvasHeightField = renderField(p, {
+      initValue: canvasHeight,
+      parentId: "canvasHeightField",
+      fieldLabelText: "Height: ",
+    })
 
-  const applyButton = createButton("apply");
-  applyButton.parent("buttons");
-  applyButton.mousePressed(apply);
+    fontSizeSlider = renderSlider(p, {
+      lowerBound: 8,
+      upperBound: 24,
+      interval: 2,
+      initValue: fontSize,
+      parentId: "fontSizeSlider",
+      sliderLabelText: "font size: "
+    })
 
-  pauseButton = createButton("pause");
-  pauseButton.parent("buttons");
-  pauseButton.mousePressed(pause);
+    renderButton(p, {
+      buttonText: "apply",
+      onMousePressed: apply,
+    })
 
-  const clearButton = createButton("clear");
-  clearButton.parent("buttons");
-  clearButton.mousePressed(() => (stars = []));
+    pauseButton = renderButton(p, {
+      buttonText: "pause",
+      onMousePressed: pause,
+    })
 
-  const saveButton = createButton("save");
-  saveButton.parent("buttons");
-  saveButton.mousePressed(() => save(canvas, "starfield_scroll.png"));
-}
+    renderButton(p, {
+      buttonText: "clear",
+      onMousePressed: () => stars = [],
+    })
 
-function apply() {
-  canvasWidth = Number(canvasWidthField.value());
-  canvasHeight = Number(canvasHeightField.value());
-  fontSize = fontSizeSlider.value();
-  resizeCanvas(canvasWidth, canvasHeight);
-}
-
-function pause() {
-  paused = !paused;
-  if (paused) {
-    pauseButton.html("unpause");
-  } else {
-    pauseButton.html("pause");
+    renderButton(p, {
+      buttonText: "save",
+      onMousePressed: () => p.save(canvas,
+        "starfield_scroll.png")
+    })
   }
-}
 
-function draw() {
-  background(220);
-  fill(0);
-  textSize(fontSize);
-  textFont("Courier New");
+  function apply() {
+    canvasWidth = Number(canvasWidthField.value());
+    canvasHeight = Number(canvasHeightField.value());
+    fontSize = fontSizeSlider.value();
+    p.resizeCanvas(canvasWidth, canvasHeight);
+  }
 
-  time += paused ? 0 : 1 / 60;
+  function pause() {
+    paused = !paused;
+    if (paused) {
+      pauseButton.html("unpause");
+    } else {
+      pauseButton.html("pause");
+    }
+  }
 
-  if (time > delay) {
-    let line = "";
-    let char;
-    // textWidth is the easiest way to figure out how long the line is
-    while (textWidth(line) < canvasWidth) {
-      const flip = Math.random();
-      if (flip > 0.5) {
-        char = "*";
-      } else {
-        char = " ";
+  p.draw = () => {
+    p.background(220);
+    p.fill(0);
+    p.textSize(fontSize);
+    p.textFont("Courier New");
+
+    time += paused ? 0 : 1 / 60;
+
+    if (time > delay) {
+      let currLine = "";
+      let currChar;
+      // textWidth is the easiest way to figure out how long the line is
+      while (p.textWidth(currLine) < canvasWidth) {
+        const flip = Math.random();
+        if (flip > 0.5) {
+          currChar = "*";
+        } else {
+          currChar = " ";
+        }
+        currLine += currChar;
       }
-      line += char;
-    }
 
-    if (stars.length > Math.floor(canvasHeight / fontSize)) {
-      stars = stars.slice(1);
+      if (stars.length > Math.floor(canvasHeight / fontSize)) {
+        stars = stars.slice(1);
+      }
+      stars.push(currLine);
+      time = 0;
     }
-    stars.push(line);
-    time = 0;
-  }
-  for (let i = 0; i < stars.length; i++) {
-    text(stars[i], 0, i * fontSize + 1);
+    for (let i = 0; i < stars.length; i++) {
+      p.text(stars[i], 0, i * fontSize + 1);
+    }
   }
 }
+
+new p5(sketch, "canvas");

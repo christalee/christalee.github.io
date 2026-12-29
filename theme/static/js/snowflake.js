@@ -1,129 +1,140 @@
-let axisCount = 6;
-let showAxes = true;
-let mirror = false;
-let drawing = [];
-let lineColor = 0;
-let strokeWidth = 10;
-let canvasWidth = 800;
-let canvasHeight = 600;
+import { renderButton, renderCheckbox, renderField, renderSelect } from "./p5_utils.js";
 
-let canvas;
-let canvasHeightField;
-let canvasWidthField;
-let axisCountSelect;
-let showAxesCheckbox;
-let lineColorPicker;
-let strokeWidthField;
+const sketch = (p) => {
+  let axisCount = 6;
+  let showAxes = true;
+  let mirror = false;
+  let drawing = [];
+  let lineColor = 0;
+  let strokeWidth = 10;
+  let canvasWidth = 800;
+  let canvasHeight = 600;
 
-function setup() {
-  canvas = createCanvas(canvasWidth, canvasHeight);
-  canvas.parent("canvas");
+  let canvasHeightField;
+  let canvasWidthField;
+  let axisCountSelect;
+  let showAxesCheckbox;
+  let mirrorCheckbox;
+  let lineColorPicker;
+  let strokeWidthField;
 
-  const canvasWidthLabel = createSpan("Width: ");
-  canvasWidthLabel.parent("canvasWidthField");
-  canvasWidthLabel.class("label");
-  canvasWidthField = createInput(String(canvasWidth));
-  canvasWidthField.parent("canvasWidthField");
-  canvasWidthField.class("textInput");
+  p.setup = () => {
+    const canvas = p.createCanvas(canvasWidth, canvasHeight);
+    p.angleMode(p.DEGREES);
 
-  const canvasHeightLabel = createSpan("Height: ");
-  canvasHeightLabel.parent("canvasHeightField");
-  canvasHeightLabel.class("label");
-  canvasHeightField = createInput(String(canvasHeight));
-  canvasHeightField.parent("canvasHeightField");
-  canvasHeightField.class("textInput");
+    canvasWidthField = renderField(p, {
+      initValue: canvasWidth,
+      parentId: "canvasWidthField",
+      fieldLabelText: "Width: ",
+    })
 
-  const axisCountLabel = createSpan("Axis Count: ");
-  axisCountLabel.parent("axisCountSelect");
-  axisCountSelect = createSelect();
-  [2, 3, 4, 5, 6, 8, 10, 12].forEach((n) => axisCountSelect.option(n));
-  axisCountSelect.selected(axisCount);
-  axisCountSelect.parent("axisCountSelect");
+    canvasHeightField = renderField(p, {
+      initValue: canvasHeight,
+      parentId: "canvasHeightField",
+      fieldLabelText: "Height: ",
+    })
 
-  showAxesCheckbox = createCheckbox(" show axes", showAxes);
-  showAxesCheckbox.parent("showAxesCheckbox");
+    axisCountSelect = renderSelect(p, {
+      options: [2, 3, 4, 5, 6, 8, 10, 12],
+      initValue: axisCount,
+      parentId: "axisCountSelect",
+      selectLabelText: "Axis Count: "
+    })
 
-  mirrorCheckbox = createCheckbox(" mirror", mirror);
-  mirrorCheckbox.parent("showAxesCheckbox");
+    showAxesCheckbox = renderCheckbox(p, {
+      initValue: showAxes,
+      parentId: "showAxesCheckbox",
+      checkboxLabelText: " show axes",
+    })
 
-  const lineColorLabel = createSpan("Color: ");
-  lineColorLabel.parent("lineColorPicker");
-  lineColorLabel.class("label");
-  lineColorPicker = createColorPicker("#000000");
-  lineColorPicker.parent("lineColorPicker");
+    mirrorCheckbox = renderCheckbox(p, {
+      initValue: mirror,
+      parentId: "showAxesCheckbox",
+      checkboxLabelText: " mirror",
+    })
 
-  const strokeWidthLabel = createSpan("Thickness: ");
-  strokeWidthLabel.parent("strokeWidthField");
-  strokeWidthLabel.class("label");
-  strokeWidthField = createInput(String(strokeWidth));
-  strokeWidthField.parent("strokeWidthField");
-  strokeWidthField.class("textInput");
+    const lineColorLabel = p.createSpan("Color: ");
+    lineColorLabel.parent("lineColorPicker");
+    lineColorLabel.class("label");
+    lineColorPicker = p.createColorPicker("#000000");
+    lineColorPicker.parent("lineColorPicker");
 
-  const applyButton = createButton("apply");
-  applyButton.parent("buttons");
-  applyButton.mousePressed(apply);
+    strokeWidthField = renderField(p, {
+      initValue: strokeWidth,
+      parentId: "strokeWidthField",
+      fieldLabelText: "Thickness: ",
+    })
 
-  const clearButton = createButton("clear");
-  clearButton.parent("buttons");
-  clearButton.mousePressed(() => (drawing = []));
-  angleMode(DEGREES);
+    renderButton(p, {
+      buttonText: "apply",
+      onMousePressed: apply,
+    })
 
-  const saveButton = createButton("save");
-  saveButton.parent("buttons");
-  saveButton.mousePressed(() => save(canvas, "snowflake.png"));
-}
+    renderButton(p, {
+      buttonText: "clear",
+      onMousePressed: () => drawing = [],
+    })
 
-function apply() {
-  canvasWidth = Number(canvasWidthField.value());
-  canvasHeight = Number(canvasHeightField.value());
-  resizeCanvas(canvasWidth, canvasHeight);
-  axisCount = Number(axisCountSelect.selected());
-  showAxes = showAxesCheckbox.checked();
-  mirror = mirrorCheckbox.checked();
-  lineColor = lineColorPicker.value();
-  strokeWidth = Number(strokeWidthField.value());
-}
-
-function mouseDragged() {
-  // Only register drawing on the canvas
-  if (
-    mouseX > 0 &&
-    mouseX < canvasWidth &&
-    mouseY > 0 &&
-    mouseY < canvasHeight
-  ) {
-    const newCircle = {
-      color: lineColor,
-      x: mouseX - canvasWidth / 2,
-      y: mouseY - canvasHeight / 2,
-      d: strokeWidth,
-    };
-    drawing.push(newCircle);
+    renderButton(p, {
+      buttonText: "save",
+      onMousePressed: () => p.save(canvas, "snowflake.png")
+    })
   }
-}
 
-function draw() {
-  background(220);
-  translate(canvasWidth / 2, canvasHeight / 2);
+  function apply() {
+    canvasWidth = Number(canvasWidthField.value());
+    canvasHeight = Number(canvasHeightField.value());
+    p.resizeCanvas(canvasWidth, canvasHeight);
+    axisCount = Number(axisCountSelect.selected());
+    showAxes = showAxesCheckbox.checked();
+    mirror = mirrorCheckbox.checked();
+    lineColor = lineColorPicker.value();
+    strokeWidth = Number(strokeWidthField.value());
+  }
 
-  for (let i = 0; i < axisCount; i++) {
-    if (showAxes) {
-      stroke(0);
-      line(0, 0, 0, -(canvasHeight / 2));
+  p.mouseDragged = () => {
+    // Only register drawing on the canvas
+    if (
+      p.mouseX > 0 &&
+      p.mouseX < canvasWidth &&
+      p.mouseY > 0 &&
+      p.mouseY < canvasHeight
+    ) {
+      const newCircle = {
+        color: lineColor,
+        x: p.mouseX - canvasWidth / 2,
+        y: p.mouseY - canvasHeight / 2,
+        d: strokeWidth,
+      };
+      drawing.push(newCircle);
     }
-    for (const c of drawing) {
-      fill(c.color);
-      stroke(c.color);
-      circle(c.x, c.y, c.d);
+  }
 
-      if (mirror) {
-        // mirrors across the x-axis
-        applyMatrix(-1, 0, 0, 1, 0, 0);
-        circle(c.x, c.y, c.d);
-        // remove the mirror by mirroring again
-        applyMatrix(-1, 0, 0, 1, 0, 0);
+  p.draw = () => {
+    p.background(220);
+    p.translate(canvasWidth / 2, canvasHeight / 2);
+
+    for (let i = 0; i < axisCount; i++) {
+      if (showAxes) {
+        p.stroke(0);
+        p.line(0, 0, 0, -(canvasHeight / 2));
       }
+      for (const c of drawing) {
+        p.fill(c.color);
+        p.stroke(c.color);
+        p.circle(c.x, c.y, c.d);
+
+        if (mirror) {
+          // mirrors across the y-axis
+          p.applyMatrix(-1, 0, 0, 1, 0, 0);
+          p.circle(c.x, c.y, c.d);
+          // remove the mirror by mirroring again
+          p.applyMatrix(-1, 0, 0, 1, 0, 0);
+        }
+      }
+      p.rotate(360 / axisCount);
     }
-    rotate(360 / axisCount);
   }
 }
+
+new p5(sketch, "canvas");

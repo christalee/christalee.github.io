@@ -1,180 +1,171 @@
-let canvasWidth = 800;
-let canvasHeight = 600;
-let randomSeed = 0;
-let numColors = 1;
-let margin = 32;
-let xClipBound = 100;
-let noiseScale = 0.07;
-let yStep = 32;
-let yScale = 50;
-let strokeWidth = 3;
+import { range, renderField, renderSlider, renderButton } from "./p5_utils.js";
 
-let canvasWidthField;
-let canvasHeightField;
-let marginField;
-let randomSeedField;
-let numColorsSlider;
-let numColorsLabel;
-let strokeWidthSlider;
-let strokeWidthLabel;
-let noiseScaleField;
-let yStepField;
-let yScaleField;
-let xClipBoundField;
+const sketch = (p) => {
+    let canvasWidth = 800;
+    let canvasHeight = 600;
+    let sketchSeed = 0;
+    let numColors = 1;
+    let margin = 32;
+    let xClipBound = 100;
+    let noiseScale = 0.07;
+    let yStep = 32;
+    let yScale = 50;
+    let strokeWidth = 3;
 
-const COLORS = ["blue", "red", "green", "yellow", "cyan", "magenta"]
+    let canvasWidthField;
+    let canvasHeightField;
+    let marginField;
+    let sketchSeedField;
+    let numColorsSlider;
+    let strokeWidthSlider;
+    let noiseScaleField;
+    let yStepField;
+    let yScaleField;
+    let xClipBoundField;
 
-function setup() {
-  const canvas = createCanvas(canvasWidth, canvasHeight);
-  canvas.parent("canvas")
+    const COLORS = ["blue", "red", "green", "yellow", "cyan", "magenta"]
 
-  const canvasWidthLabel = createSpan("Width: ");
-  canvasWidthLabel.parent("canvasWidthField");
-  canvasWidthLabel.class("label");
-  canvasWidthField = createInput(String(canvasWidth));
-  canvasWidthField.parent("canvasWidthField");
-  canvasWidthField.class("textInput");
+    p.setup = () => {
+        const canvas = p.createCanvas(canvasWidth, canvasHeight);
 
-  const canvasHeightLabel = createSpan("Height: ");
-  canvasHeightLabel.parent("canvasHeightField");
-  canvasHeightLabel.class("label");
-  canvasHeightField = createInput(String(canvasHeight));
-  canvasHeightField.parent("canvasHeightField");
-  canvasHeightField.class("textInput");
+        canvasWidthField = renderField(p, {
+            initValue: canvasWidth,
+            parentId: "canvasWidthField",
+            fieldLabelText: "Width: ",
+        })
 
-  const marginLabel = createSpan("Margin: ");
-  marginLabel.parent("marginField");
-  marginLabel.class("label");
-  marginField = createInput(String(margin), "number");
-  marginField.parent("marginField");
-  marginField.class("textInput");
+        canvasHeightField = renderField(p, {
+            initValue: canvasHeight,
+            parentId: "canvasHeightField",
+            fieldLabelText: "Height: ",
+        })
 
-  const randomSeedLabel = createSpan("Random Seed: ");
-  randomSeedLabel.parent("randomSeedField");
-  randomSeedLabel.class("label");
-  randomSeedField = createInput(String(randomSeed), "number");
-  randomSeedField.parent("randomSeedField");
-  randomSeedField.class("textInput");
+        marginField = renderField(p, {
+            initValue: margin,
+            parentId: "marginField",
+            fieldLabelText: "Margin: ",
+            fieldType: "number",
+        })
 
-  numColorsSlider = createSlider(1, 6, numColors);
-  numColorsSlider.parent("numColorsSlider");
-  numColorsLabel = createP(`# of colors: ${numColorsSlider.value()}`);
-  numColorsLabel.parent("numColorsSlider");
-  numColorsSlider.input(() =>
-    numColorsLabel.html(`# of colors: ${numColorsSlider.value()}`),
-  );
+        sketchSeedField = renderField(p, {
+            initValue: sketchSeed,
+            parentId: "randomSeedField",
+            fieldLabelText: "Random Seed: ",
+            fieldType: "number",
+        })
 
-  strokeWidthSlider = createSlider(1, 10, strokeWidth);
-  strokeWidthSlider.parent("strokeWidthSlider");
-  strokeWidthLabel = createP(`stroke width: ${strokeWidthSlider.value()}`);
-  strokeWidthLabel.parent("strokeWidthSlider");
-  strokeWidthSlider.input(() =>
-    strokeWidthLabel.html(`stroke width: ${strokeWidthSlider.value()}`),
-  );
+        noiseScaleField = renderField(p, {
+            initValue: noiseScale,
+            parentId: "noiseScaleField",
+            fieldLabelText: "Noise Scale: ",
+        })
 
-  const noiseScaleLabel = createSpan("Noise Scale: ");
-  noiseScaleLabel.parent("noiseScaleField");
-  noiseScaleLabel.class("label");
-  noiseScaleField = createInput(String(noiseScale), "number");
-  noiseScaleField.parent("noiseScaleField");
-  noiseScaleField.class("textInput");
+        numColorsSlider = renderSlider(p, {
+            lowerBound: 1,
+            upperBound: 6,
+            initValue: numColors,
+            parentId: "numColorsSlider",
+            sliderLabelText: "# of colors: "
+        });
 
-  const xClipBoundLabel = createSpan("X-Clip Width: ");
-  xClipBoundLabel.parent("xClipBoundField");
-  xClipBoundLabel.class("label");
-  xClipBoundField = createInput(String(xClipBound), "number");
-  xClipBoundField.parent("xClipBoundField");
-  xClipBoundField.class("textInput");
+        strokeWidthSlider = renderSlider(p, {
+            lowerBound: 1,
+            upperBound: 10,
+            initValue: strokeWidth,
+            parentId: "strokeWidthSlider",
+            sliderLabelText: "stroke width: "
+        })
 
-  const yStepLabel = createSpan("Y-Step: ");
-  yStepLabel.parent("yStepField");
-  yStepLabel.class("label");
-  yStepField = createInput(String(yStep), "number");
-  yStepField.parent("yStepField");
-  yStepField.class("textInput");
+        xClipBoundField = renderField(p, {
+            initValue: xClipBound,
+            parentId: "xClipBoundField",
+            fieldLabelText: "X-Clip Width: ",
+            fieldType: "number",
+        })
 
-  const yScaleLabel = createSpan("Y-Scale: ");
-  yScaleLabel.parent("yScaleField");
-  yScaleLabel.class("label");
-  yScaleField = createInput(String(yScale), "number");
-  yScaleField.parent("yScaleField");
-  yScaleField.class("textInput");
 
-  const applyButton = createButton("apply");
-  applyButton.parent("buttons");
-  applyButton.mousePressed(apply);
+        yStepField = renderField(p, {
+            initValue: yStep,
+            parentId: "yStepField",
+            fieldLabelText: "Y-Step: ",
+            fieldType: "number",
+        })
 
-  const saveButton = createButton("save");
-  saveButton.parent("buttons");
-  saveButton.mousePressed(() => save(canvas, "noise_division.png"));
+        yScaleField = renderField(p, {
+            initValue: yScale,
+            parentId: "yScaleField",
+            fieldLabelText: "Y-Scale: ",
+            fieldType: "number",
+        })
 
-  noLoop();
-}
+        renderButton(p, {
+            buttonText: "apply",
+            onMousePressed: apply,
+        })
 
-function apply() {
-  canvasWidth = Number(canvasWidthField.value());
-  canvasHeight = Number(canvasHeightField.value());
-  resizeCanvas(canvasWidth, canvasHeight);
-  margin = Number(marginField.value());
-  randomSeed = Number(randomSeedField.value());
-  numColors = numColorsSlider.value();
-  strokeWidth = strokeWidthSlider.value();
-  noiseScale = Number(noiseScaleField.value());
-  xClipBound = Number(xClipBoundField.value());
-  yStep = Number(yStepField.value());
-  yScale = Number(yScaleField.value());
-}
+        renderButton(p, {
+            buttonText: "save",
+            onMousePressed: () => p.save(canvas, "noise_division.png"),
+        })
 
-function range(start, end, step = 1) {
-  if (end === undefined) {
-    end = start;
-    start = 0;
-  }
-  const result = [];
-  for (let i = start; step > 0 ? i < end : i > end; i += step) {
-    result.push(i);
-  }
-  return result;
-}
-
-function draw() {
-  background(220);
-  strokeWeight(strokeWidth);
-  noiseSeed(randomSeed);
-
-  const xStart = margin;
-  const xEnd = canvasWidth - margin;
-  const xBoundL = margin + xClipBound;
-  const xBoundR = canvasWidth - margin - xClipBound;
-
-  const yStart = margin + yScale;
-  const yEnd = canvasHeight - margin;
-
-  const colors = COLORS.slice(0, numColors);
-
-  const xRange = range(xStart, xEnd);
-  const yRange = range(yStart, yEnd, yStep);
-
-  for (let i of range(yRange.length)) {
-    const y = yRange[i];
-    const strokeColor = colors[Math.floor(Math.random() * colors.length)];
-    stroke(strokeColor);
-    // fill at 0.5 opacity for blending
-    const fillColor = color(strokeColor);
-    fillColor.setAlpha(128);
-    fill(fillColor);
-    beginShape();
-    for (let j of range(xRange.length)) {
-      const x = xRange[j]
-
-      if (x < xBoundL || x > xBoundR) {
-        vertex(x, y);
-      } else {
-        const xSine = map(x, xBoundR, xBoundL, 0, PI);
-        const p = noise(x * noiseScale, y);
-        vertex(x, y - p * sin(xSine) * yScale);
-      }
+        p.noLoop();
     }
-    endShape();
-  }
+
+    function apply() {
+        canvasWidth = Number(canvasWidthField.value());
+        canvasHeight = Number(canvasHeightField.value());
+        p.resizeCanvas(canvasWidth, canvasHeight);
+        margin = Number(marginField.value());
+        sketchSeed = Number(sketchSeedField.value());
+        numColors = numColorsSlider.value();
+        strokeWidth = strokeWidthSlider.value();
+        noiseScale = Number(noiseScaleField.value());
+        xClipBound = Number(xClipBoundField.value());
+        yStep = Number(yStepField.value());
+        yScale = Number(yScaleField.value());
+    }
+
+    p.draw = () => {
+        p.background(220);
+        p.strokeWeight(strokeWidth);
+        p.noiseSeed(sketchSeed);
+
+        const xStart = margin;
+        const xEnd = canvasWidth - margin;
+        const xBoundL = margin + xClipBound;
+        const xBoundR = canvasWidth - margin - xClipBound;
+
+        const yStart = margin + yScale;
+        const yEnd = canvasHeight - margin;
+
+        const colors = COLORS.slice(0, numColors);
+
+        const xRange = range(xStart, xEnd);
+        const yRange = range(yStart, yEnd, yStep);
+
+        for (let i of range(yRange.length)) {
+            const y = yRange[i];
+            const strokeColor = colors[Math.floor(Math.random() * colors.length)];
+            p.stroke(strokeColor);
+            // fill at 0.5 opacity for blending
+            const fillColor = p.color(strokeColor);
+            fillColor.setAlpha(128);
+            p.fill(fillColor);
+            p.beginShape();
+            for (let j of range(xRange.length)) {
+                const x = xRange[j]
+
+                if (x < xBoundL || x > xBoundR) {
+                    p.vertex(x, y);
+                } else {
+                    const ySine = p.map(x, xBoundR, xBoundL, 0, p.PI);
+                    const perlin = p.noise(x * noiseScale, y);
+                    p.vertex(x, y - perlin * p.sin(ySine) * yScale);
+                }
+            }
+            p.endShape();
+        }
+    }
 }
+
+new p5(sketch, "canvas");
