@@ -11262,3 +11262,7 @@ section.page-caption .resume-section-content {
     padding-bottom: 2rem; /* absorb 3rem bottom margin on content items (mb-5) */
   }
 }
+
+section.page-caption {
+  padding-top: 2.5rem;
+}

@@ -41,7 +41,8 @@ export function renderButton(p, {
 }) {
   const button = p.createButton(buttonText);
   button.parent("buttons");
-  button.mousePressed(onMousePressed);
+  // This handles both mouse clicks and Enter/Space keypresses
+  button.elt.addEventListener("click", onMousePressed);
 
   return button;
 }

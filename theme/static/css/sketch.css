@@ -61,3 +61,8 @@ label {
   border: 2px solid rgb(20, 140, 140);
   border-radius: 0.5rem;
 }
+
+#buttons button:focus-visible {
+  outline: 1px solid rgb(20, 140, 140);
+  outline-offset: 1px;
+}
