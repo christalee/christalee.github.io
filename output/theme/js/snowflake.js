@@ -7,8 +7,8 @@ const sketch = (p) => {
   let drawing = [];
   let lineColor = 0;
   let strokeWidth = 10;
-  let canvasWidth = 800;
-  let canvasHeight = 600;
+  let canvasWidth = Math.floor(p.windowWidth * 0.75);
+  let canvasHeight = Math.floor(p.windowHeight * 0.8);
 
   let canvasHeightField;
   let canvasWidthField;

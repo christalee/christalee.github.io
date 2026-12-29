@@ -4,8 +4,8 @@ const sketch = (p) => {
   let stars = [];
   const delay = 1;
   let time = 1;
-  let canvasWidth = 800;
-  let canvasHeight = 600;
+  let canvasWidth = Math.floor(p.windowWidth * 0.75);
+  let canvasHeight = Math.floor(p.windowHeight * 0.8);
   let fontSize = 14;
   let paused = false;
 

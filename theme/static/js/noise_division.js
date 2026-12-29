@@ -1,8 +1,8 @@
 import { range, renderField, renderSlider, renderButton } from "./p5_utils.js";
 
 const sketch = (p) => {
-    let canvasWidth = 800;
-    let canvasHeight = 600;
+    let canvasWidth = Math.floor(p.windowWidth * 0.75);
+    let canvasHeight = Math.floor(p.windowHeight * 0.8);
     let sketchSeed = 0;
     let numColors = 1;
     let margin = 32;

@@ -1,8 +1,8 @@
 import { renderCheckbox, renderButton, renderSlider } from "./p5_utils.js";
 
 const sketch = (p) => {
-  const canvasWidth = 800;
-  const canvasHeight = 600;
+  const canvasWidth = Math.floor(p.windowWidth * 0.75);
+  const canvasHeight = Math.floor(p.windowHeight * 0.8);
   const arrowLength = 500;
   const arrowSpacing = 25;
   const positiveCharges = [];
