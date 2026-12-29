@@ -36,6 +36,18 @@
   gap: 0.5rem;
 }
 
+.textInput {
+  width: 3rem;
+}
+
+.label {
+  align-self: center;
+}
+
+label {
+  margin: 0;
+}
+
 #buttons {
   display: flex;
   gap: 0.5rem;
@@ -48,49 +60,4 @@
   background-color: rgb(20, 140, 140);
   border: 2px solid rgb(20, 140, 140);
   border-radius: 0.5rem;
-}
-
-.textInput {
-  width: 3rem;
-}
-
-#showAxesCheckbox input {
-  width: auto;
-}
-
-#lineColorPicker {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.label {
-  align-self: center;
-}
-
-label {
-  margin: 0;
-}
-
-#fontSizeSlider {
-  display: flex;
-  flex-direction: column;
-}
-
-#fontSizeSlider p {
-  margin: 0 auto;
-}
-
-#chargeSignToggle {
-  display: flex;
-  gap: 4px;
-  font-family: Inconsolata, sans-serif
-}
-
-#chargeSignToggle input {
-  width: 2rem;
-}
-
-#chargeSignToggle .label {
-  font-size: 32px;
-  font-weight: bold;
 }

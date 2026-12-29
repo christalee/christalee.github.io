@@ -1,0 +1,8 @@
+#showAxesCheckbox input {
+  width: auto;
+}
+
+#lineColorPicker {
+  display: flex;
+  gap: 0.25rem;
+}

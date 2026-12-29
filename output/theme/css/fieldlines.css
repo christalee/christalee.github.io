@@ -1,0 +1,14 @@
+#chargeSignToggle {
+  display: flex;
+  gap: 0.25rem;
+  font-family: Inconsolata, sans-serif
+}
+
+#chargeSignToggle input {
+  width: 2rem;
+}
+
+#chargeSignToggle .label {
+  font-size: 2rem;
+  font-weight: bold;
+}

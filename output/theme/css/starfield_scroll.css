@@ -1,0 +1,8 @@
+#fontSizeSlider {
+  display: flex;
+  flex-direction: column;
+}
+
+#fontSizeSlider p {
+  margin: 0 auto;
+}

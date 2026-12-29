@@ -1,14 +1,21 @@
-{% extends "base.html" %}
+{% extends "base.html" %} 
 
-{% block title %}{{ SITENAME }} - {{ page.title|striptags }}{% endblock %}
+{% block title %} 
+{{ SITENAME }} - {{ page.title|striptags }} 
+{% endblock %} 
 
-{% block head %}
+{% block head %} 
 {{ super() }}
-
 <link href="{{ SITEURL }}/theme/css/sketch.css" rel="stylesheet" />
+{% if page.stylesheet %}
+  <link
+    href="{{ SITEURL }}/theme/css/{{ page.stylesheet }}.css"
+    rel="stylesheet"
+  />
+{% endif %}
 <script src="{{ SITEURL }}/theme/js/p5.js"></script>
-{% endblock %}
+{% endblock %} 
 
-{% block content %}
-{{page.content}}
+{% block content %} 
+{{page.content}} 
 {% endblock %}
